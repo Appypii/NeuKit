@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self';">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='8' fill='%230f1626' stroke='%232f7cf6' stroke-width='2'/%3E%3Cpath d='M9 22V10l14 12V10' fill='none' stroke='%2360a5fa' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 25.5h14' fill='none' stroke='%232f7cf6' stroke-width='1.8' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E">
+  <title>NeuKit</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2.5" y="2.5" width="27" height="27" rx="7.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"></rect>
+            <path d="M9.5 21V10.5l13 10.5V10.5" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9.5 24.5h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.65"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NeuKit</span>
+          <span class="brand-tag">Offline suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-orientation="vertical" aria-label="Tools">
+        <button
+          id="nav-converter"
+          class="nav-item is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-converter"
+          data-tab="converter"
+          title="Image Converter"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+              <circle cx="8.5" cy="9.5" r="1.5"></circle>
+              <path d="m21 15-4.5-4.5L7 20"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Image Converter</span>
+        </button>
+
+        <button
+          id="nav-pdf"
+          class="nav-item"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-pdf"
+          data-tab="pdf"
+          title="PDF Suite"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+              <path d="M14 2v5h5"></path>
+              <path d="M9 13h6M9 17h4"></path>
+            </svg>
+          </span>
+          <span class="nav-label">PDF Suite</span>
+        </button>
+
+        <button
+          id="nav-image-lab"
+          class="nav-item"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-image-lab"
+          data-tab="image-lab"
+          title="Image Lab"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </span>
+          <span class="nav-label">Image Lab</span>
+        </button>
+
+        <button
+          id="nav-quick-extras"
+          class="nav-item"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-quick-extras"
+          data-tab="quick-extras"
+          title="Quick Extras"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="nav-label">Quick Extras</span>
+        </button>
+
+        <button
+          id="nav-media-studio"
+          class="nav-item"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-media-studio"
+          data-tab="media-studio"
+          title="Media Studio"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <line x1="7" y1="4" x2="7" y2="20"></line>
+              <line x1="17" y1="4" x2="17" y2="20"></line>
+              <line x1="2" y1="12" x2="7" y2="12"></line>
+              <line x1="17" y1="12" x2="22" y2="12"></line>
+              <polygon points="10.5 9 15 12 10.5 15 10.5 9"></polygon>
+            </svg>
+          </span>
+          <span class="nav-label">Media Studio</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>Zero uploads. All processing stays on this device.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <section
+        id="view-converter"
+        class="view is-active"
+        role="tabpanel"
+        aria-labelledby="nav-converter"
+      ></section>
+
+      <section
+        id="view-pdf"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="nav-pdf"
+        hidden
+      >
+        <div class="placeholder-panel">
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+              <path d="M14 2v5h5"></path>
+              <path d="M9 13h6M9 17h4"></path>
+            </svg>
+          </div>
+          <h1 class="placeholder-title">PDF Suite</h1>
+          <p class="placeholder-detail">Loading offline PDF engine on demand...</p>
+        </div>
+      </section>
+
+      <section
+        id="view-image-lab"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="nav-image-lab"
+        hidden
+      >
+        <div class="placeholder-panel">
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </div>
+          <h1 class="placeholder-title">Image Lab</h1>
+          <p class="placeholder-detail">Loading offline Image Lab tools...</p>
+        </div>
+      </section>
+
+      <section
+        id="view-quick-extras"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="nav-quick-extras"
+        hidden
+      >
+        <div class="placeholder-panel">
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h1 class="placeholder-title">Quick Extras</h1>
+          <p class="placeholder-detail">Loading offline utility tools...</p>
+        </div>
+      </section>
+
+      <section
+        id="view-media-studio"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="nav-media-studio"
+        hidden
+      >
+        <div class="placeholder-panel">
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <polygon points="10.5 9 15 12 10.5 15 10.5 9"></polygon>
+            </svg>
+          </div>
+          <h1 class="placeholder-title">Media Studio</h1>
+          <p class="placeholder-detail">Loading Media Studio interface...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer Bar -->
+    <footer class="status-bar" aria-live="polite">
+      <div class="status-group">
+        <span id="status-dot" class="status-dot is-ready" aria-hidden="true"></span>
+        <span id="status-text" class="status-text">Offline Ready</span>
+      </div>
+      <div class="status-meta">
+        <span id="memory-status" class="meta-item">Idle</span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <a
+          class="footer-link"
+          href="https://github.com/Appypii/NeuKit"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Get Desktop App</a>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span id="runtime-mode" class="meta-item">Web App</span>
+      </div>
+    </footer>
+
+    <!-- Non-blocking toast container -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <!-- Standalone web mode: strictly relative paths, zero Neutralino/updater scripts -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
