@@ -289,8 +289,66 @@
   // Ensure buffers are released if page unloads
   window.addEventListener('beforeunload', cleanupAllModules);
 
+  function initDesktopDownloadModal() {
+    const triggerBtn = document.getElementById('download-app-btn');
+    const triggerLabel = document.getElementById('download-app-label');
+    const modal = document.getElementById('download-modal');
+    const closeBtn = document.getElementById('download-modal-close');
+    if (!triggerBtn || !modal) return;
+
+    if (neutralinoActive) {
+      triggerBtn.hidden = true;
+      return;
+    }
+
+    const platform = String(navigator.platform || '').toLowerCase();
+    const ua = String(navigator.userAgent || '').toLowerCase();
+    let detectedOs = 'windows';
+    let label = 'Download Windows App';
+
+    if (platform.includes('mac') || ua.includes('mac os') || ua.includes('macintosh')) {
+      detectedOs = 'macos';
+      label = 'Download for macOS';
+    } else if (platform.includes('linux') || ua.includes('linux')) {
+      detectedOs = 'linux';
+      label = 'Download for Linux';
+    } else if (platform.includes('win') || ua.includes('windows')) {
+      detectedOs = 'windows';
+      label = 'Download for Windows';
+    }
+
+    if (triggerLabel) triggerLabel.textContent = label;
+
+    const cards = Array.from(modal.querySelectorAll('.dl-platform-card[data-os]'));
+    cards.forEach((card) => {
+      const isMatch = card.dataset.os === detectedOs;
+      card.classList.toggle('is-detected', isMatch);
+      const badge = card.querySelector('.dl-os-badge');
+      if (badge) badge.hidden = !isMatch;
+    });
+
+    const openModal = () => {
+      modal.hidden = false;
+      if (closeBtn) closeBtn.focus();
+    };
+    const closeModal = () => {
+      modal.hidden = true;
+      triggerBtn.focus();
+    };
+
+    triggerBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  }
+
   // Boot
   initNeutralino();
+  initDesktopDownloadModal();
   if (neutralinoActive && window.NeuKitUpdater && typeof window.NeuKitUpdater.start === 'function') {
     window.NeuKitUpdater.start();
   }
