@@ -2,6 +2,9 @@
 
 **NeuKit** is a lightweight, 100% offline desktop utility suite built with Neutralinojs, plain HTML, CSS, and vanilla JavaScript. Designed to run smoothly on 4 GB RAM systems across Windows, Linux, and macOS with zero uploads, zero telemetry, and strict on-demand lazy loading.
 
+- **Live Web App:** https://appypii.github.io/NeuKit/
+- **Source & Releases:** https://github.com/Appypii/NeuKit
+
 ## Included Modules
 
 1. **Image Converter**
@@ -29,11 +32,20 @@
    - **Audio / Video Converter** (`MP4`, `MP3`, `WAV`, `WebM`, `GIF`) with presets and audio bitrate selection.
    - **Video-to-GIF Trimmer** with native preview, range trimming, and `palettegen` + `paletteuse` optimization.
 
+## Build From Source
+
+Prerequisites: Node.js and the Neutralinojs CLI (`npm install -g @neutralinojs/neu`).
+
+```bash
+neu update   # Fetch Neutralinojs binaries if needed
+neu run      # Launch the native desktop app
+neu build    # Package binaries and resources.neu into dist/
+```
+
 ## Silent Auto-Updates Hosting
 
-This folder hosts the files required by Neutralinojs's built-in `Neutralino.updater` API:
+Desktop builds check `https://raw.githubusercontent.com/Appypii/NeuKit/main/manifest.json` silently 2 seconds after launch when online (zero requests when offline). When a newer version is available, `resources.neu` is downloaded and staged automatically, showing a **Restart to update** button in the footer.
 
-- `manifest.json` — Checked by the desktop app for version updates.
-- `resources.neu` — Packaged application bundle downloaded silently when a newer version is published.
+## License
 
-Before publishing, replace `YOUR_USERNAME` and `YOUR_REPO` in `manifest.json` with your actual GitHub repository coordinates.
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Appypii.
