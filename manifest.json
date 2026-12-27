@@ -1,0 +1,8 @@
+{
+  "applicationId": "com.neukit.app",
+  "version": "1.5.0",
+  "resourcesURL": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/resources.neu",
+  "data": {
+    "notes": "Initial public release with all 5 offline modules."
+  }
+}

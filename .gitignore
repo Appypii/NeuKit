@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.env
+
+# Build artifacts (do NOT ignore manifest.json or resources.neu)
+dist/
+build/
+tmp/
+node_modules/
+
+# Explicitly track updater release files
+!manifest.json
+!resources.neu
